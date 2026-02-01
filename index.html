@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💌 A Letter From My Heart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+    <!-- Ambient Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Romantic Piano Music -->
+    <button class="music-btn" id="musicBtn" aria-label="Toggle Music">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Play Music</span>
+    </button>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.bensound.com/bensound-music/bensound-cute.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ========== SECTION 1: THE ENVELOPE ========== -->
+    <section class="section active" id="sectionEnvelope">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <!-- Envelope Back -->
+                <div class="envelope-back"></div>
+                
+                <!-- The Letter Inside -->
+                <div class="letter" id="letter">
+                    <div class="letter-content">
+                        <div class="letter-seal">💌</div>
+                        <p class="letter-preview">Something special awaits you...</p>
+                    </div>
+                </div>
+                
+                <!-- Envelope Front -->
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-pocket">
+                        <div class="envelope-message">
+                            <!-- <p class="envelope-tagline">💝 Open Me 💝</p> -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Decorative Elements -->
+                <div class="envelope-stamp">💕</div>
+                <div class="envelope-address">
+                    <span class="to-text">To:</span>
+                    <span class="recipient-name">Jaanvi</span>
+                    <span class="from-text">From: Someone who adores you 💖</span>
+                </div>
+            </div>
+        </div>
+        
+        <p class="tap-instruction">
+            <span class="tap-icon">👆</span>
+            <span>Tap the envelope to read your surprise</span>
+        </p>
+    </section>
+
+    <!-- ========== SECTION 2: THE CONFESSION ========== -->
+    <section class="section" id="sectionConfession">
+        <div class="scroll-reveal">
+            <div class="confession-card">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <h1 class="confession-title">
+                        <span class="title-line">My Dearest</span>
+                        <span class="title-name friend-name">You</span>
+                    </h1>
+                    
+                    <div class="confession-text">
+                        <p class="fade-in-text" style="--delay: 0.2s">
+                            There are a million words in the world,<br>
+                            but none of them seem enough to describe<br>
+                            what you mean to me.
+                        </p>
+                        
+                        <p class="fade-in-text" style="--delay: 0.6s">
+                            Every moment with you feels like<br>
+                            a beautiful dream I never want to wake from.
+                        </p>
+                        
+                        <p class="fade-in-text highlight-text" style="--delay: 1s">
+                            And today, I finally have the courage<br>
+                            to tell you something I've been holding<br>
+                            in my heart for so long...
+                        </p>
+                    </div>
+                    
+                    <button class="btn continue-btn" id="btnToReasons">
+                        <span>Continue Reading</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: THE REASONS ========== -->
+    <section class="section" id="sectionReasons">
+        <div class="reasons-container">
+            <h2 class="reasons-title">Our College Journey Together 📚💕</h2>
+            
+            <div class="reasons-slider" id="reasonsSlider">
+                <!-- Cards generated by JS -->
+            </div>
+            
+            <div class="slider-nav">
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn" id="prevBtn" aria-label="Previous">
+                        <span>←</span>
+                    </button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button class="slider-btn next-btn" id="nextBtn" aria-label="Next">
+                        <span>→</span>
+                    </button>
+                </div>
+                <div class="slider-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+            
+            <button class="btn gallery-btn" id="btnToGallery">
+                <span>Our Memories</span>
+                <span class="btn-heart">💕</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: MEMORIES GALLERY ========== -->
+    <section class="section" id="sectionGallery">
+        <div class="gallery-container">
+            <h2 class="gallery-title">Moments I'll Never Forget</h2>
+            <p class="gallery-subtitle">Our college adventures captured</p>
+            
+            <div class="polaroid-stack">
+                <div class="polaroid" style="--rotation: -8deg; --delay: 0.1s">
+                    <div class="polaroid-image">
+                        <span class="placeholder-emoji">📝</span>
+                    </div>
+                    <p class="polaroid-caption">Exam stress together 😅</p>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 5deg; --delay: 0.2s">
+                    <div class="polaroid-image">
+                        <span class="placeholder-emoji">🛕</span>
+                    </div>
+                    <p class="polaroid-caption">Temple visit vibes ✨</p>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -3deg; --delay: 0.3s">
+                    <div class="polaroid-image">
+                        <span class="placeholder-emoji">☕</span>
+                    </div>
+                    <p class="polaroid-caption">Coffee date therapy</p>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 7deg; --delay: 0.4s">
+                    <div class="polaroid-image">
+                        <span class="placeholder-emoji">🍽️</span>
+                    </div>
+                    <p class="polaroid-caption">Cafe hangouts 🎉</p>
+                </div>
+            </div>
+            
+            <p class="gallery-note">
+                "From classmates to best friends to... something more special 💕"
+            </p>
+            
+            <button class="btn proposal-btn" id="btnToThoughts">
+                <span>Continue...</span>
+                <span class="btn-ring">💭</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: HER THOUGHTS ========== -->
+    <section class="section" id="sectionThoughts">
+        <div class="thoughts-container">
+            <div class="thoughts-card">
+                <div class="thoughts-emoji">💭✨</div>
+                
+                <h2 class="thoughts-title">Before We Continue...</h2>
+                <p class="thoughts-subtitle">I'd love to know what you're thinking right now 💕</p>
+                
+                <form id="thoughtsForm" class="thoughts-form">
+                    <div class="form-group">
+                        <label for="thoughtsInput" class="form-label">
+                            Share your thoughts with me:
+                        </label>
+                        <textarea 
+                            id="thoughtsInput" 
+                            class="thoughts-textarea" 
+                            placeholder="What's going through your mind right now? 😊"
+                            rows="6"
+                            required
+                            minlength="10"
+                        ></textarea>
+                        <p class="char-count" id="charCount">0 characters</p>
+                    </div>
+                    
+                    <!-- Email Configuration -->
+                    <input type="hidden" id="recipientEmail" value="d9fef8418bc12cc6149973397d891e32">
+                    
+                    <button type="submit" class="btn submit-btn" id="submitThoughts">
+                        <span>Continue to the Proposal</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    
+                    <p class="hint-text">
+                        <small>*Your thoughts will be saved before we continue �</small>
+                    </p>
+                </form>
+                
+                <div class="sending-status" id="sendingStatus">
+                    <div class="loader"></div>
+                    <p>Sending your thoughts...</p>
+                </div>
+
+                <!-- DEV BYPASS -->
+                <p style="margin-top: 10px; text-align: center; opacity: 0.5;">
+                    <a href="#" onclick="goToSection(5); return false;" style="color: #666; font-size: 11px; text-decoration: none;">(Dev: Skip to Proposal)</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: THE PROPOSAL ========== -->
+    <section class="section" id="sectionProposal">
+        <div class="proposal-container">
+            
+            <!-- 3D Animated Heart -->
+            <div class="heart-scene">
+                <div class="floating-heart-3d" id="floatingHeart">
+                    <div class="heart-3d">
+                        <div class="heart-front">💕</div>
+                        <div class="heart-back">💖</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="proposal-text-container">
+                <h1 class="proposal-title">
+                    <span class="friend-name">Jaanvi</span>,
+                </h1>
+                
+                <p class="proposal-question">
+                    Will you be my <span class="valentine-word">Valentine</span>? 💕
+                </p>
+                
+                <p class="proposal-subtext">
+                    I can't imagine this day without you by my side.<br>
+                    You make everything brighter, and I'd love nothing more<br>
+                    than to celebrate this beautiful day with you! 🌹
+                </p>
+            </div>
+            
+            <div class="answer-buttons" id="answerButtons">
+                <button class="btn yes-button" id="yesBtn">
+                    <span class="yes-text">Yes, I'd love to! 💖</span>
+                    <span class="yes-hearts">💕✨💕</span>
+                </button>
+                
+                <button class="btn no-button" id="noBtn">
+                    <span>Maybe not...</span>
+                </button>
+            </div>
+            
+            <p class="escape-message" id="escapeMessage"></p>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: FEELINGS & SCREENSHOT ========== -->
+    <section class="section" id="sectionFeelings">
+        <div class="feelings-container">
+            <div class="feelings-card">
+                <h1 class="feelings-title">I'm So Happy! 💖</h1>
+                <p class="feelings-text">
+                    You've made me the happiest person today!<br>
+                    I promise to always make you smile, support you, and be your best friend forever. 💕
+                </p>
+                
+                <div class="screenshot-box">
+                    <span class="screenshot-icon">📸</span>
+                    <p class="screenshot-text">Please take a screenshot of this promise!</p>
+                </div>
+                
+                <button class="btn proposal-btn" id="btnToFinal">
+                    <span>I've Saved It! ✨</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: FINAL MESSAGE ========== -->
+    <section class="section" id="sectionFinalMessage">
+        <div class="final-message-container">
+            <div class="final-form-card">
+                <div class="final-emoji">💌</div>
+                <h2 class="thoughts-title">One Last Thing...</h2>
+                <p class="thoughts-subtitle">Since we're making promises, send me one last message to seal the deal! 💕</p>
+                
+                <form id="finalForm" class="thoughts-form">
+                    <div class="form-group">
+                        <textarea 
+                            id="finalInput" 
+                            class="thoughts-textarea" 
+                            placeholder="Your final message to me... 🌹"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn submit-btn">
+                        <span>Send to My Valentine 💌</span>
+                    </button>
+                    
+                    <!-- DEV BYPASS FINAL -->
+                <p style="margin-top: 10px; text-align: center; opacity: 0.5;">
+                    <a href="#" onclick="goToSection(8); return false;" style="color: #666; font-size: 11px; text-decoration: none;">(Dev: Skip to End)</a>
+                </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 9: CELEBRATION ========== -->
+    <section class="section" id="sectionCelebration">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="fireworks-container" id="fireworksContainer"></div>
+        
+        <div class="celebration-container">
+            <div class="celebration-emojis">
+                <span style="--delay: 0s">🎉</span>
+                <span style="--delay: 0.1s">💕</span>
+                <span style="--delay: 0.2s">🥳</span>
+                <span style="--delay: 0.3s">💖</span>
+                <span style="--delay: 0.4s">🎊</span>
+            </div>
+            
+            <h1 class="celebration-title">You Said Yes!</h1>
+            
+            <div class="celebration-message">
+                <p class="message-main">
+                    This is the happiest moment of my life! �
+                </p>
+                <p class="message-sub">
+                    You just made my heart explode with joy.<br>
+                    I promise to make every moment with you magical.
+                </p>
+            </div>
+            
+            <div class="love-meter">
+                <span class="meter-label">My Love For You:</span>
+                <div class="meter-bar">
+                    <div class="meter-fill"></div>
+                </div>
+                <span class="meter-value">∞ Infinite</span>
+            </div>
+            
+            <div class="signature-block">
+                <p class="signature-text">Forever Yours,</p>
+                <p class="signature-name your-name">Your Valentine 💕</p>
+            </div>
+            
+            <button class="btn replay-btn" id="replayBtn">
+                <span>Experience Again</span>
+                <span class="replay-icon">🔄</span>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
