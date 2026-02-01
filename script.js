@@ -98,7 +98,6 @@ function initializeApp() {
     createFloatingHearts();
     initializeReasons();
     setupEventListeners();
-    setupThoughtsForm();
     setupFinalForm();
 }
 
@@ -144,90 +143,19 @@ function goToSection(index) {
     elements.sections.forEach((section, i) => {
         section.classList.toggle('active', i === index);
     });
-    
+
     state.currentSection = index;
-    
+
     // Section-specific triggers
-    
-    // Index 6: Feelings & Screenshot (Light Confetti)
-    if (index === 6) { 
+
+    // Index 5: Feelings & Screenshot (Light Confetti)
+    if (index === 5) {
         createConfetti();
     }
-    
-    // Index 8: Grand Celebration (Full Fireworks)
-    if (index === 8) { 
-        startCelebration(); 
-    }
-}
 
-/* ===== HER THOUGHTS FORM ===== */
-function setupThoughtsForm() {
-    const form = $('#thoughtsForm');
-    const textarea = $('#thoughtsInput');
-    const charCount = $('#charCount');
-    const sendingStatus = $('#sendingStatus');
-
-    // Character counter
-    if (textarea && charCount) {
-        textarea.addEventListener('input', () => {
-            const count = textarea.value.length;
-            charCount.textContent = `${count} characters`;
-
-            if (count >= 10) {
-                charCount.style.color = 'var(--rose-primary)';
-            } else {
-                charCount.style.color = 'var(--text-muted)';
-            }
-        });
-    }
-
-    // Form submission
-    if (form) {
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const thoughts = textarea.value.trim();
-
-            if (thoughts.length < 10) {
-                alert('Please write at least 10 characters 💕');
-                return;
-            }
-
-            // Show loading
-            sendingStatus.classList.add('active');
-
-            // Save locally as backup first
-            localStorage.setItem('jaanvi_thoughts', JSON.stringify({
-                thoughts: thoughts,
-                timestamp: new Date().toISOString()
-            }));
-
-            // PHONE NUMBER - REPLACE THIS
-            const phoneNumber = "9193257838"; // Enter your number here (e.g., 919876543210)
-
-            // Show loading briefly just for effect
-            sendingStatus.classList.add('active');
-
-            // Save locally as backup
-            localStorage.setItem('jaanvi_thoughts', JSON.stringify({
-                thoughts: thoughts,
-                timestamp: new Date().toISOString()
-            }));
-
-            // Wait just 1 second for smooth UX
-            await new Promise(resolve => setTimeout(resolve, 1000));
-
-            // Create WhatsApp Link
-            const encodedMessage = encodeURIComponent(`*💭 Jaanvi's Thoughts:*\n\n${thoughts}\n\n_~ Sent from Valentine Website_ 🌹`);
-            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-
-            // Open WhatsApp in background/new tab
-            window.open(whatsappUrl, '_blank');
-
-            // Immediately continue flow
-            sendingStatus.classList.remove('active');
-            goToSection(5);
-        });
+    // Index 7: Grand Celebration (Full Fireworks)
+    if (index === 7) {
+        startCelebration();
     }
 }
 
@@ -235,32 +163,38 @@ function setupThoughtsForm() {
 function setupFinalForm() {
     const form = $('#finalForm');
     const textarea = $('#finalInput');
-    
+
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const message = textarea.value.trim();
-            
+
             if (message.length < 2) {
                 alert('Please write a message! 💕');
                 return;
             }
-            
-            // PHONE NUMBER - REPLACE THIS
-            const phoneNumber = "9193257838"; 
-            
-            // Save locally
+
+            // FIRE-AND-FORGET EMAIL (Instant for User)
+            const recipientEmail = 'd9fef8418bc12cc6149973397d891e32'; // Using Hash for security
+            const formData = new FormData();
+            formData.append('email', recipientEmail);
+            formData.append('_subject', '💌 Jaanvi\'s FINAL Promise - Valentine');
+            formData.append('_captcha', 'false');
+            formData.append('_template', 'table');
+            formData.append('From', 'Jaanvi');
+            formData.append('Final Message', message);
+            formData.append('Timestamp', new Date().toLocaleString());
+
+            // Send in background - DON'T AWAIT
+            fetch(`https://formsubmit.co/${recipientEmail}`, {
+                method: 'POST',
+                body: formData
+            }).catch(console.error);
+
             localStorage.setItem('jaanvi_final_message', message);
-            
-            // Create WhatsApp Link
-            const encodedMessage = encodeURIComponent(`*💌 Jaanvi's FINAL Promise:*\n\n"${message}"\n\n_~ Happy Valentine's Day!_ 💖`);
-            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-            
-            // Open WhatsApp
-            window.open(whatsappUrl, '_blank');
-            
-            // Go to grand finale immediately
-            goToSection(8);
+
+            // Navigate INSTANTLY
+            goToSection(7);
         });
     }
 }
@@ -505,9 +439,13 @@ function setupEventListeners() {
         goToSection(3);
     });
 
-    $('#btnToThoughts').addEventListener('click', () => {
-        goToSection(4);
-    });
+    // Gallery to Proposal (New Flow)
+    const btnToProposal = document.getElementById('btnToProposal');
+    if (btnToProposal) {
+        btnToProposal.addEventListener('click', () => {
+            goToSection(4);
+        });
+    }
 
     // Reasons navigation buttons
     const prevBtn = $('#prevBtn');
@@ -523,14 +461,14 @@ function setupEventListeners() {
 
     // Proposal buttons
     elements.yesBtn.addEventListener('click', () => {
-        goToSection(6);
+        goToSection(5); // Go to Feelings
     });
 
     // Feelings to Final Message
     const btnToFinal = $('#btnToFinal');
     if (btnToFinal) {
         btnToFinal.addEventListener('click', () => {
-            goToSection(7);
+            goToSection(6); // Go to Final Message
         });
     }
 
